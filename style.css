@@ -1,0 +1,80 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4; /* Light background for a minimal look */
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+/* --- 2. Grid Layout & Responsiveness --- */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px; /* Space between grid items */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* Center the container */
+}
+
+.gallery-item {
+    position: relative; 
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images fill the container without distortion */
+    display: block;
+
+    /* Transition for smooth zoom effect */
+    transition: transform 0.4s ease-in-out, filter 0.4s ease-in-out;
+}
+
+/* --- 3. Hover Effects (Zoom & Fade) --- */
+
+.gallery-item:hover img {
+    /* Zoom Effect: Scale the image up by 1.1 (10%) */
+    transform: scale(1.1);
+    
+    /* Slight Fade/Blur Effect */
+    filter: brightness(0.7) blur(1px); 
+}
+
+/* --- 4. Caption on Hover --- */
+
+.caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 10px;
+    background: rgba(0, 0, 0, 0.7); /* Semi-transparent background */
+    color: white;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    
+    /* Initially hide the caption */
+    opacity: 0;
+    visibility: hidden; 
+    
+    /* Transition for smooth appearance */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transform: translateY(100%); /* Start off-screen (below) */
+}
+
+.gallery-item:hover .caption {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0); 
+}
